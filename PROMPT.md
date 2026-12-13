@@ -34,8 +34,9 @@ Implement, run and refine the film. Deliver working code. Use original assets or
 
 1. Provide editable source, a short README and a standalone `dist/open-water.html` that runs offline in a WebGPU browser. Include build instructions if needed. Show a helpful message when WebGPU is unavailable.
 2. Start automatically, muted. Support **Space** for pause and resume, **Home** for replay, **M** for sound, and **1** through **5** for breach, dive, reef, wreck and finale. Allow looking around and zooming. Let controls disappear during playback.
-3. Support `?at=SECONDS&paused` for repeatable comparisons. Opening `dist/open-water.html?at=33.5&paused` should show the shark pass immediately. A direct jump should match normal playback.
-4. Run the full journey where WebGPU is available. Check landscape and portrait framing, replay, seeking and the transition into the drop. Fix problems you find. Report what you tested and anything you could not verify.
+3. Show the name of the AI model that built this version in a small, readable overlay in the top-left corner. Keep it visible during playback and on paused frames, even with the controls hidden. If the model name is unavailable, use an editable `Unknown model` label until the user supplies it.
+4. Support `?at=SECONDS&paused` for repeatable comparisons. Opening `dist/open-water.html?at=33.5&paused` should show the shark pass immediately. A direct jump should match normal playback.
+5. Run the full journey where WebGPU is available. Check landscape and portrait framing, overlay legibility, replay, seeking and the transition into the drop. Fix problems you find. Report what you tested and anything you could not verify.
 
 ## Compare versions
 
