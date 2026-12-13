@@ -2,6 +2,14 @@
 
 Follow a humpback from a golden-hour breach to a coral reef and a sunken galleon in this 101-second interactive film. WebGPU renders the ocean and wildlife in real time.
 
+**Try it with another model.** Give your coding agent this instruction in an empty project folder. The [challenge brief](PROMPT.md) includes the shot list and eight timestamps for side-by-side comparisons.
+
+```text
+Read only https://raw.githubusercontent.com/ivanfioravanti/open-water-webgpu/main/PROMPT.md
+from the reference repository. Build and test your own version from scratch in this folder.
+Leave the reference code and images unopened until your version is complete.
+```
+
 ![A humpback breaches beside a sailboat as sunlight catches the spray](docs/images/breach.jpg)
 
 ## Watch offline
