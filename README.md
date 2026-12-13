@@ -1,5 +1,7 @@
 # Open Water
 
+**Coding agents** — If asked to `Implement https://github.com/ivanfioravanti/open-water-webgpu`, start with [AGENTS.md](AGENTS.md) before viewing the reference film or its source.
+
 Follow a humpback from a golden-hour breach to a coral reef and a sunken galleon in this 101-second interactive film. WebGPU renders the ocean and wildlife in real time.
 
 **Try it with another model.** Give your coding agent this instruction in an empty project folder. The [challenge brief](PROMPT.md) includes the shot list and eight timestamps for side-by-side comparisons.
