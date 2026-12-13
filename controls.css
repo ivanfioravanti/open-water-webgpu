@@ -1,0 +1,140 @@
+:root {
+  color-scheme: dark;
+  --glass: rgba(10, 29, 40, .54);
+  --line: rgba(236, 251, 255, .2);
+  --light: #fffefa;
+}
+#panel, #controls, #chapters {
+  position: fixed;
+  right: max(24px, env(safe-area-inset-right));
+  bottom: max(24px, env(safe-area-inset-bottom));
+  color: var(--light);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
+  box-shadow: 0 5px 23px #02161f21, 0 1px 3px #03151d17;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#controls, #chapters {
+  display: flex;
+  padding: 3px 5px;
+  transition: opacity .32s ease;
+}
+.idle #chapters:not(:focus-within):not(:hover), .idle #controls:not(:focus-within):not(:hover) { opacity: 0; pointer-events: none }
+.idle #sea { cursor: none }
+button, input { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent }
+button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  transition: background .17s, color .17s, transform .17s;
+}
+button:focus-visible, input:focus-visible { outline: 2px solid #ccf9fe; outline-offset: 2px }
+#controls button { width: 42px; height: 42px }
+@media (hover: hover) { button:hover { background-color: #ffffff21 } }
+button:active { transform: scale(.93) }
+button[aria-expanded=true] { background: #ffffff2b }
+button svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+button[aria-pressed=true] .off, button[aria-pressed=false] .on { display: none }
+#panel {
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 62px);
+  width: min(300px, 100% - 32px);
+  max-height: calc(100dvh - 116px);
+  overflow: auto;
+  border-radius: 20px;
+  padding: 18px 20px 16px;
+  background: #0b222fd6;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .005em;
+  transform-origin: bottom right;
+  animation: appear .18s ease-out;
+}
+@keyframes appear { from { opacity: 0; transform: translateY(4px) scale(.98) } }
+#panel header, #panel label { display: flex; align-items: center; justify-content: space-between }
+#panel h2 { font-size: 17px; letter-spacing: -.02em; font-weight: 550; margin: 0 }
+#panel header button { width: 28px; height: 28px; margin-right: -5px }
+#daylight { display: flex; gap: 3px; padding: 3px; background: #06171d6e; border-radius: 11px; margin: 16px 0 18px }
+#daylight button { flex: 1; padding: 7px 0; border-radius: 8px; font-size: 12px }
+#daylight [aria-pressed=true] { background: #fcecd1; color: #21282c }
+output { font-weight: 400; font-variant-numeric: tabular-nums; color: #d5e2e8 }
+input[type=range] { display: block; margin: 3px 0 12px; height: 19px; width: 100%; accent-color: #fcecd1 }
+input[type=checkbox] {
+  appearance: none;
+  width: 34px;
+  height: 20px;
+  border-radius: 12px;
+  background: #ffffff3d;
+  margin: 0;
+  padding: 3px;
+}
+input[type=checkbox]::before { display: block; content: ''; background: white; border-radius: 50%; width: 14px; height: 14px; transition: transform .17s }
+input[type=checkbox]:checked { background: #fcecd1 }
+input[type=checkbox]:checked::before { transform: translateX(14px); background: #253846 }
+#panel footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: #c2d1d8;
+  font-size: 12px;
+}
+#reset { border-radius: 7px; padding: 4px 7px; margin: 0 -7px; color: var(--light) }
+@media (max-width:550px) {
+  #panel, #controls { right: 16px }
+  #controls { bottom: max(16px, env(safe-area-inset-bottom)) }
+}
+@media (prefers-reduced-motion:reduce) {
+  #panel, #controls, button { animation: none; transition: none }
+}
+button[hidden] { display: none }
+
+#chapters { right: auto; left: max(24px,env(safe-area-inset-left)); align-items: center; gap: 1px; padding: 5px }
+#chapters button {
+  height: 38px; padding: 0 15px; font-size: 13px; line-height: 1; font-weight: 500;
+  border-radius: 20px; color: #f6fcffdc;
+}
+#chapters #replay { width: 38px; padding: 0 }
+#chapters button[aria-current=step] { background: #fff2dcd9; color: #192933 }
+@media (max-width: 640px) {
+  #controls, #chapters { right: auto; left: 50%; transform: translateX(-50%) }
+  #chapters { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 58px) }
+  #panel { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 116px); max-height: calc(100dvh - 160px) }
+}
+@media (max-width: 410px) {
+  #chapters button { padding: 0 9px }
+}
+@media (max-width: 340px) {
+  #chapters button { padding: 0 7px; font-size: 12px }
+}
+
+#panel label + label { margin-top: 12px }
+#ending {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  font: italic 400 clamp(36px, 9vmin, 138px)/1 "Baskerville", "Times New Roman", serif;
+  letter-spacing: .045em;
+  color: #fff4df;
+  text-shadow: 0 .025em .35em #04121e91, 0 .04em 1.3em #0a182a99;
+}

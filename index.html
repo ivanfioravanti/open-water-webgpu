@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b3144">
+  <title>Open Water</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: white; background: #000; font: 15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif }
+    #sea { position: fixed; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; outline: none }
+    #sea:active { cursor: grabbing }
+    #status { position: fixed; inset: 12%; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; text-shadow: 0 1px 4px #122730 }
+  </style>
+  <link rel="stylesheet" href="controls.css">
+</head>
+<body>
+  <canvas id="sea" aria-label="A humpback breaches at golden hour. Follow her underwater, then explore a coral reef and a sunken pirate galleon. Watch the whale and her calf through a single drop of water."></canvas>
+  <div id="ending">The End</div>
+  <div id="status" role="status"></div>
+  <nav id="chapters" aria-label="Journey chapters">
+    <button id="replay" title="Replay from the surface" aria-label="Replay from the surface">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+    </button>
+    <button data-time="1.45" data-still="4.1" title="Whale breach (1)">Breach</button>
+    <button data-time="9.8" data-still="13" title="Follow the whale (2)">Dive</button>
+    <button data-time="23.6" data-still="24" title="Explore the reef (3) or follow a shark (S)">Reef</button>
+    <button data-time="40.6" data-still="44" title="Sunken galleon (4)">Wreck</button>
+    <button data-time="72" data-still="88.4" title="An ocean in a drop (5)">Finale</button>
+  </nav>
+  <nav id="controls" aria-label="Ocean controls">
+    <button type="button" id="play" aria-label="Pause" title="Pause (Space)" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="on" d="M8.5 5.5v13m7-13v13" stroke-width="3.3"/>
+        <path class="off" d="M7 5l11.5 7L7 19Z" fill="currentColor"/>
+      </svg>
+    </button>
+    <button type="button" id="sound" aria-label="Enable ocean sounds" title="Ocean sounds (M)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z"/>
+        <path class="off" d="m16.5 10 4.5 4.5m0-4.5-4.5 4.5"/>
+        <path class="on" d="M16 8.7a5 5 0 0 1 0 6.6m2.9-9.7a9 9 0 0 1 0 12.8"/>
+      </svg>
+    </button>
+    <button type="button" id="tune" aria-label="Scene settings" title="Scene settings" aria-controls="panel" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>
+      </svg>
+    </button>
+    <button type="button" id="fullscreen" aria-label="Enter fullscreen" title="Fullscreen (F)" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="off" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/>
+        <path class="on" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/>
+      </svg>
+    </button>
+  </nav>
+  <section id="panel" aria-labelledby="heading" hidden>
+    <header>
+      <h2 id="heading">Sea conditions</h2>
+      <button id="close" aria-label="Close settings"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </header>
+    <div id="daylight" role="group" aria-label="Sun position">
+      <button data-sun=".42" aria-pressed="false">Daylight</button>
+      <button data-sun=".118" aria-pressed="true">Golden hour</button>
+      <button data-sun=".034" aria-pressed="false">Sunset</button>
+    </div>
+    <label for="swell">Swell <output for="swell"></output></label>
+    <input type="range" id="swell" min="0.1" max="1.6" step="0.05">
+    <label for="wind">Ripples <output for="wind"></output></label>
+    <input type="range" id="wind" min="0" max="1.6" step="0.05">
+    <label for="height">Camera height <output for="height"></output></label>
+    <input type="range" id="height" min="0.75" max="5" step="0.05">
+    <label for="boat">Sailboat <input type="checkbox" id="boat" role="switch" checked></label>
+    <label for="loop">Loop film <input type="checkbox" id="loop" role="switch"></label>
+    <footer><span>Drag to look around</span><button id="reset">Reset scene</button></footer>
+  </section>
+  <script src="waves.js"></script>
+  <script src="atmosphere.js"></script>
+  <script src="coast.js"></script>
+  <script src="sail.js"></script>
+  <script src="render.js"></script>
+  <script src="glare.js"></script>
+  <script src="journey.js"></script>
+  <script src="marine.js"></script>
+  <script src="rigging.js"></script>
+  <script src="galleon.js"></script>
+  <script src="reef.js"></script>
+  <script src="reef-texture.js"></script>
+  <script src="caustics.js"></script>
+  <script src="shafts.js"></script>
+  <script src="dive.js"></script>
+  <script src="spray.js"></script>
+  <script src="rope.js"></script>
+  <script src="finale.js"></script>
+  <script src="main.js"></script>
+  <script src="controls.js"></script>
+</body>
+</html>
